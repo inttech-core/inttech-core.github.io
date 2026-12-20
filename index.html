@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue Pebble — Independent Puzzle &amp; Craft Games</title>
+  <meta name="description" content="Blue Pebble is an independent mobile studio crafting quiet, tactile apps and puzzle games.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #131110;
+      --surface: #1d1815;
+      --surface-2: #261f1a;
+      --ink: #f5ebd6;
+      --muted: #b9aa93;
+      --gold: #e6c286;
+      --pebble: #5d8aa8;
+      --border: rgba(230, 194, 134, 0.2);
+      --accent: #2d5860;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(900px 480px at 18% -10%, rgba(93, 138, 168, 0.16), transparent 60%),
+        radial-gradient(800px 460px at 85% 0%, rgba(230, 194, 134, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand:hover { text-decoration: none; }
+    .pebble-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 52% 48% 55% 45% / 48% 54% 46% 52%;
+      background: radial-gradient(circle at 32% 30%, #8eb8d1, #3c657e 65%, #203949 100%);
+      border: 1px solid rgba(230, 194, 134, 0.45);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      font-weight: normal;
+    }
+    .brand-sub {
+      display: block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+    }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--gold); text-decoration: none; }
+
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      background: rgba(230, 194, 134, 0.06);
+    }
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 720px;
+      font-size: clamp(2rem, 4.8vw, 3.1rem);
+      font-weight: normal;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 0 auto;
+      max-width: 620px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 36px 0 16px;
+    }
+
+    @media (max-width: 720px) {
+      header { flex-direction: column; align-items: flex-start; }
+    }
+    .btn-secondary {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.94rem;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .btn-secondary:hover {
+      background: rgba(230, 194, 134, 0.08);
+      text-decoration: none;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .mini-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: normal;
+      color: var(--gold);
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .contact-box h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: normal;
+      color: var(--ink);
+    }
+    .contact-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <span class="pebble-mark" aria-hidden="true"></span>
+        <span>
+          <span class="brand-name">Blue Pebble</span>
+          <span class="brand-sub">Independent Game Studio</span>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#studio">Studio</a>
+        <a href="#contact">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Independent Mobile Studio</span>
+      <h1>Quiet craft, clean design, and thoughtful mobile experiences.</h1>
+      <p class="lead">
+        Blue Pebble is an independent studio focused on building lightweight, focused apps and
+        tactile puzzle games for Android.
+      </p>
+    </section>
+
+    <div id="studio" class="section-title">How We Build</div>
+    <section class="grid-3">
+      <div class="mini-card">
+        <h3>Careful Craft</h3>
+        <p>Every detail is designed with patience, clarity, and lasting quality over clutter.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Respect for Focus</h3>
+        <p>No mandatory accounts, no noisy distractions, and smooth offline-friendly experiences.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Built for Android</h3>
+        <p>Lightweight downloads, crisp visuals, and responsive performance across modern devices.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-box">
+      <div>
+        <h2>Support &amp; Inquiries</h2>
+        <p>Questions, feedback, or support requests for Blue Pebble:</p>
+      </div>
+      <a class="btn-secondary" href="mailto:mmint6424@gmail.com">mmint6424@gmail.com</a>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Blue Pebble. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="app-ads.txt">app-ads.txt</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
