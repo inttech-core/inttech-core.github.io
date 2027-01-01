@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneView Cam – Privacy Policy</title>
+<style>
+:root { color-scheme: light dark; --bg: #f5f7f6; --card: #fff; --text: #17201d; --soft: #52605b; --line: #d5dedb; --main: #0b6e5f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101514; --card: #18201e; --text: #e4ebe8; --soft: #a3b1ac; --line: #2c3835; --main: #6fd3c0; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 72px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 1.25rem; margin: 40px 0 8px; }
+p, ul { margin: 0 0 14px; } ul { padding-left: 22px; } li { margin-bottom: 6px; }
+.soft { color: var(--soft); } a { color: var(--main); }
+.sum { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px 6px; margin: 24px 0; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); min-width: 130px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy</h1>
+<p class="soft">OneView Cam (com.bluepebble.oneviewcam) · by Blue Pebble · in force from 1 January 2027</p>
+
+<div class="sum">
+<p><strong>In short</strong></p>
+<ul>
+<li>The app has no account, no advertising and no analytics or tracking.</li>
+<li>Your camera list, passwords, recordings and events are kept on your own device.</li>
+<li>Finding people, vehicles, pets and bags in the picture happens on your device.</li>
+<li>Data leaves your device only for the functions you choose yourself. They are listed below.</li>
+<li>We do not sell data, and we cannot see your cameras.</li>
+</ul>
+</div>
+
+<h2>1. What is kept on your device</h2>
+<ul>
+<li><strong>Cameras and recorders:</strong> address, serial number, port, name, user name and password. Passwords are encrypted with a key held in the Android key store.</li>
+<li><strong>Settings:</strong> groups, favourites, alert rules, and the Telegram or web address data if you enter them.</li>
+<li><strong>Events:</strong> time, camera, kind of event and a picture. They are kept for up to 30 days, and the oldest are deleted first when space runs out.</li>
+<li><strong>Pictures and clips:</strong> what you save, or what the app records on your orders, within the limits you set.</li>
+</ul>
+<p>The app is left out of Android's cloud backup. A backup file is made only when you ask for it. It is encrypted with the password you choose, and you decide where it goes.</p>
+
+<h2>2. When data leaves your device</h2>
+<div class="scroll"><table>
+<tr><th>Function</th><th>What is sent</th><th>To whom</th></tr>
+<tr><td>Watching, playback, control</td><td>Login and commands for the device. Talk sends your voice while it is on.</td><td>Your own camera or recorder. Many of these devices support only unencrypted connections on the local network.</td></tr>
+<tr><td>Connecting by serial number (P2P)</td><td>Serial number, network address, login messages and the video connection</td><td>The maker's connection service (Dahua Easy4IP) and your device. The maker's own privacy policy applies there.</td></tr>
+<tr><td>Passing cameras to another phone or TV</td><td>The cameras you select, including their logins, encrypted from device to device</td><td>Directly to the other device on the same network. If that is not possible and you agree, through Google Firebase Realtime Database.</td></tr>
+<tr><td>Hub</td><td>Encrypted connection to your cameras</td><td>The hub program on your own computer, and the relay server you set up, if any</td></tr>
+<tr><td>Telegram alerts</td><td>Alert text and picture</td><td>Telegram, through the bot you enter</td></tr>
+<tr><td>Web address on alerts</td><td>Alert data and picture</td><td>The address you enter</td></tr>
+<tr><td>Phone as a camera</td><td>Picture of the back camera (no sound) while the function is on</td><td>Devices on your network that know the login shown by the app</td></tr>
+</table></div>
+<p>All of these are optional, except for the connection to your own cameras.</p>
+
+<h2>3. Passing cameras on through Firebase</h2>
+<p>When two devices are not on the same network, the encrypted list is left in a Firebase database that we run, so that the other device can fetch it. The key is made on the two devices and is never sent to Firebase, so neither we nor Google can read the list. The parcel is deleted as soon as it is fetched. If it is never fetched, it can no longer be used after 15 minutes, and the next transfer through the internet clears it away. Google processes the technical data of the connection, such as the IP address. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+
+<h2>4. Permissions</h2>
+<ul>
+<li><strong>Camera:</strong> to scan QR codes and to use the phone as a camera.</li>
+<li><strong>Microphone:</strong> only to talk through a camera or recorder. The phone-as-a-camera function sends no sound.</li>
+<li><strong>Notifications:</strong> to show alerts.</li>
+<li><strong>Network and Wi-Fi:</strong> to reach your cameras. The app looks for devices on your network only when you tap Search.</li>
+<li><strong>Running in the background, starting with the phone:</strong> to watch for events, only if you turn monitoring on. A notification is shown while it runs.</li>
+</ul>
+<p>Camera and microphone are asked for when you first use such a function. You can take them back in the Android settings at any time.</p>
+
+<h2>5. Deleting your data</h2>
+<p>You can delete devices, events, pictures and clips in the app. Uninstalling the app or clearing its storage removes everything it keeps on the device. Files you saved elsewhere, such as a backup, and what was sent to Telegram or a web address have to be deleted there. As we keep no account and no readable data about you, there is nothing on our side to request or delete.</p>
+
+<h2>6. Other people in the picture</h2>
+<p>Cameras can record other people. You decide where your cameras point and what is stored. Please use the app only with cameras that you own or are allowed to view, and follow the law where you live.</p>
+
+<h2>7. Children</h2>
+<p>The app is not directed at children, and we do not knowingly collect data about them.</p>
+
+<h2>8. Changes</h2>
+<p>If the app begins to handle data in another way, we will update this page and the date at the top.</p>
+
+<h2>9. Contact</h2>
+<p>Blue Pebble · <span id="contact"><a href="mailto:mmint6424@gmail.com">mmint6424@gmail.com</a></span></p>
+</main>
+</body>
+</html>
